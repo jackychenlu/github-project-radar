@@ -1,0 +1,17 @@
+name: 建議功能
+description: 想要新的功能或不同的做法
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 想解決什麼問題
+      description: 先說情境，不用先想好做法
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 想要的做法
+    validations:
+      required: false

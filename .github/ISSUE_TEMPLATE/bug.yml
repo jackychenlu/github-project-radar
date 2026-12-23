@@ -1,0 +1,44 @@
+name: 回報錯誤
+description: 程式的結果或行為不對
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        請先移除 token 和不想公開的內容。
+  - type: textarea
+    id: what
+    attributes:
+      label: 發生什麼事
+      description: 你做了什麼、預期看到什麼、實際看到什麼
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 重現步驟
+      description: 指令、設定，或最小的範例
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: radar.yaml
+      description: 只貼有關的部分
+      render: yaml
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: 版本與環境
+      description: radar --version、Python 版本、作業系統
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: 錯誤訊息
+      render: text
+    validations:
+      required: false
