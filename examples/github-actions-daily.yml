@@ -1,0 +1,53 @@
+# 放到你自己的 repo：.github/workflows/radar.yml，同一個 repo 裡也要有 radar.yaml。
+#
+# 冷卻紀錄（state/seen.db）要跨執行保存，否則每天都會重複推薦同一批專案。兩種做法：
+#   1. commit 回 repo（這份範例）：不會遺失，代價是每天多一個 commit。
+#   2. actions/cache：沒有多餘的 commit，但快取太久沒用或太大會被 GitHub 清掉，冷卻紀錄就跟著消失。
+#
+# 公開 repo 的人看得到 state 與報告；不想公開就用 private repo。
+name: Project radar
+
+on:
+  schedule:
+    - cron: "30 23 * * *" # UTC，台灣時間 07:30
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "git+https://github.com/jackychenlu/github-project-radar@v1.0.0"
+
+      - name: Scan
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=0
+          radar run || code=$?
+          # 2 = rate limited: the report is partial but usable
+          if [ "$code" -eq 2 ]; then echo "::warning::partial report (rate limit)"; exit 0; fi
+          exit "$code"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radar-report
+          path: reports/
+
+      - name: Keep the cooldown history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f state/seen.db
+          git diff --cached --quiet || git commit -m "chore: update radar state"
+          git push

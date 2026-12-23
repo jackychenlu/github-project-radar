@@ -1,0 +1,8 @@
+# 每天早上 7:30 跑一次。用 crontab -e 貼上，改掉兩個路徑。
+#
+# token 放在只有自己能讀的檔案（chmod 600 ~/.config/radar.env），內容一行：
+#   GITHUB_TOKEN=你的_token
+#
+# 結束碼 2 是碰到 GitHub 限流、報告只有一部分，不算失敗，所以這裡當成正常，
+# cron 就不會每天寄錯誤信；其他非 0 的結束碼照樣會通知。
+30 7 * * * cd /path/to/radar-folder && set -a && . "$HOME/.config/radar.env" && set +a && { /path/to/radar run >> radar.log 2>&1; code=$?; [ $code -eq 2 ] || [ $code -eq 0 ] || { echo "radar failed ($code), see radar.log"; exit $code; }; }
