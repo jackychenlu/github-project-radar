@@ -1,0 +1,42 @@
+# github-project-radar 設定檔。沒寫的欄位會用這裡的預設值。
+# Token 不寫在這裡：放環境變數 GITHUB_TOKEN。
+
+tech_stack:
+  languages: [Python, TypeScript]     # GitHub 語言名稱，不分大小寫；每個語言各掃一條查詢
+  topics: [llm, developer-tools]      # repo topics，完全比對；每個 topic 各掃一條查詢
+  keywords: [mcp, agent]              # 出現在名稱或描述裡的關鍵字，只影響評分
+
+scan:
+  created_within_days: 14             # 幾天內建立的算新專案（1–90）
+  pushed_within_days: 7               # 幾天內有 push 的算活躍專案（1–90）
+  min_stars: 20                       # 至少幾顆 star（0 以上）
+  exclude_forks: true                 # 不看 fork
+  exclude_archived: true              # 不看已封存的 repo
+
+budget:
+  max_search_requests_per_run: 20     # 一次執行最多幾個搜尋請求，用完就停
+  max_core_requests_per_run: 100      # 一次執行最多幾個其他請求（查 README 用）
+  min_request_interval_seconds: 1.0   # 兩個請求之間至少隔幾秒
+  cache_ttl_hours: 20                 # 快取多久內直接用、不發請求
+
+dedupe:
+  cooldown_days: 30                   # 報告過的 repo 幾天內不再出現
+  re_report_score_delta: 15           # 冷卻期內，分數比上次報告高這麼多就再報一次
+  re_report_star_growth_ratio: 2.0    # 或 star 成長到上次報告的這個倍數
+
+scoring:                              # 各項滿分；報告會印出這次用的權重
+  tech_stack: 30                      # 語言、topics、關鍵字符合你的技術棧
+  activity: 20                        # 最近有沒有在更新
+  star_velocity: 20                   # star 增加的速度
+  license: 10                         # 授權是否寬鬆
+  docs: 10                            # 描述、topics、首頁、README
+
+report:
+  recommend_threshold: 70             # 幾分以上列入推薦
+  watch_threshold: 55                 # 幾分以上列入觀察
+  max_recommended: 10                 # 推薦最多幾個，多的移到觀察
+  max_watch: 20                       # 觀察最多幾個
+
+paths:
+  state_dir: state                    # 看過的 repo 與快取，相對於執行時的資料夾
+  reports_dir: reports                # 報告輸出位置
