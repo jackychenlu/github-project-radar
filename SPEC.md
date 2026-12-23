@@ -464,17 +464,17 @@ schema 版本欄位 schema_version: 1。JSON 是給其他工具接的介面：
 
 ## 12. 驗收標準（v1.0）
 
-- [ ] pip install . 後 radar init && radar run（有 token）在乾淨目錄可跑完，
-- 產出當日 md+json 報告，格式符合 §8.3/§8.4。
-- [ ] 同日第二次 radar run：search 請求數為 0（全快取命中）或僅 304 驗證。
-- [ ] 模擬 429（mock 或手動把預算設 0 以外的方式）：partial 報告、exit 2、無重試請求。
-- [ ] 把 max_search_requests_per_run 設為 2：報告覆蓋範圍正確列出未掃查詢與原因。
-- [ ] 冷卻：同一 repo 連續兩天高分，第二天不重複出現在推薦（除非觸發重報條件且有標示）。
-- [ ] 改權重（如 tech_stack: 50）後分數與報告「使用權重」同步反映。
-- [ ] --dry-run 零請求零寫檔；--offline 零請求可重產報告。
-- [ ] 測試全綠且離線可跑；ruff 無錯誤。
-- [ ] repo 內無任何 token/個人資料；.gitignore 涵蓋 state/、reports/、.env、radar.yaml。
-- [ ] README 快速開始與實際 CLI 一致；examples 兩份範例可照貼使用（改路徑/token 佔位即可）。
+- [x] pip install . 後 radar init && radar run（有 token）在乾淨目錄可跑完，
+  產出當日 md+json 報告，格式符合 §8.3/§8.4。
+- [x] 同日第二次 radar run：search 請求數為 0（全快取命中）或僅 304 驗證。
+- [x] 模擬 429（mock 或手動把預算設 0 以外的方式）：partial 報告、exit 2、無重試請求。
+- [x] 把 max_search_requests_per_run 設為 2：報告覆蓋範圍正確列出未掃查詢與原因。
+- [x] 冷卻：同一 repo 連續兩天高分，第二天不重複出現在推薦（除非觸發重報條件且有標示）。
+- [x] 改權重（如 tech_stack: 50）後分數與報告「使用權重」同步反映。
+- [x] --dry-run 零請求零寫檔；--offline 零請求可重產報告。
+- [x] 測試全綠且離線可跑；ruff 無錯誤。
+- [x] repo 內無任何 token/個人資料；.gitignore 涵蓋 state/、reports/、.env、radar.yaml。
+- [x] README 快速開始與實際 CLI 一致；examples 兩份範例可照貼使用（改路徑/token 佔位即可）。
 
 ## 13. 分階段里程碑
 
