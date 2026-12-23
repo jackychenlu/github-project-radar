@@ -3,7 +3,7 @@
 本文件是給實作者（本地 Claude 或任何接手的人）的完整規格：照此實作即可，
 不需要再做產品決策；若實作中發現規格有誤，先改本文件再改程式，兩者保持一致。
 
-- 定位與功能總覽見 README.md，首個 issue 見 ISSUE.md。
+- 定位與功能總覽見 README.md。
 - 硬原則（不可違反）：循序低併發、Search 預算上限、遇 429 立即停損不重試、
 - 報告標示覆蓋範圍。任何「加速」都不得破壞這四條。
 
@@ -34,7 +34,6 @@ Token 絕不寫入 log、報告、快取或設定檔。
 github-project-radar/
 ├── README.md
 ├── SPEC.md
-├── ISSUE.md
 ├── LICENSE
 ├── pyproject.toml
 ├── radar.example.yaml          # 設定範例（可 commit）
@@ -109,7 +108,8 @@ paths:
 
 驗證要求（config.py）：未知欄位警告但不失敗；型別錯誤、超出範圍、權重為負、
 watch_threshold > recommend_threshold 等直接報錯並指出欄位路徑（如 budget.max_search_requests_per_run）。
-缺欄位用上表預設值。radar init 產生的範本須含每欄位的一行註解。
+缺欄位用上表預設值。權重總和不正規化，但總和超過 100、到不了 recommend_threshold，或要拿到九成以上才到得了時警告。
+radar init 產生的範本須含每欄位的一行註解。
 
 ## 4. 掃描查詢設計（queries.py）
 

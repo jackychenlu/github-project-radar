@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import dataclasses
 import json
+import re
 from datetime import UTC, date, datetime
 from typing import Any
 
 from .models import Coverage, RunReport, ScoredRepo
 
 SCHEMA_VERSION = 1
+GITHUB_URL = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+")
 LABELS = {
     "tech_stack": "技術棧",
     "activity": "活躍",
@@ -53,7 +55,10 @@ def _breakdown(item: ScoredRepo, weights: dict[str, float]) -> str:
 
 def _title(number: int, item: ScoredRepo) -> str:
     badge = " 🆕" if item.is_new else ""
-    return f"### {number}. [{_text(item.repo.full_name)}]({item.repo.html_url}) — {item.score} 分{badge}"
+    name = _text(item.repo.full_name)
+    if GITHUB_URL.fullmatch(item.repo.html_url):
+        name = f"[{name}]({item.repo.html_url})"
+    return f"### {number}. {name} — {item.score} 分{badge}"
 
 
 def _recommended(number: int, item: ScoredRepo, weights: dict[str, float]) -> list[str]:

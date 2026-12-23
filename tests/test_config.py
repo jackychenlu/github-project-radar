@@ -70,3 +70,21 @@ def test_broken_files(tmp_path, text):
 def test_missing_file_says_what_to_do(tmp_path):
     with pytest.raises(ConfigError, match="radar init"):
         load_config(tmp_path / "none.yaml")
+
+
+@pytest.mark.parametrize(
+    ("weights", "threshold", "says"),
+    [
+        ({}, 70, None),
+        ({"tech_stack": 5}, 70, "不會有任何推薦"),
+        ({"tech_stack": 5}, 50, None),
+        ({"tech_stack": 15}, 70, "幾乎要滿分"),
+        ({"tech_stack": 10}, 70, "70 分"),
+        ({"tech_stack": 40}, 70, None),
+        ({"tech_stack": 60}, 70, "超過 100"),
+    ],
+)
+def test_weights_that_do_not_fit_the_thresholds(weights, threshold, says):
+    report = {"recommend_threshold": threshold, "watch_threshold": 40}
+    _, warnings = parse_config({"scoring": weights, "report": report})
+    assert (says is None and warnings == []) or (len(warnings) == 1 and says in warnings[0])

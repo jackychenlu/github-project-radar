@@ -70,7 +70,7 @@ An agent toolkit for developers
 | 文件 | 10 | 描述、topics、首頁、README |
 | 風險 | 最多扣 40 | 封存、fork、異常暴增、疑似棄坑等 |
 
-70 分以上推薦，55 分以上觀察。分數只反映這些公開數字，不代表程式碼品質或安全性，star 也可能是刷的，用之前請自己看過。
+70 分以上推薦，55 分以上觀察。改權重時注意總和：預設是 90，總和太低會到不了門檻，超過 100 會分不出高下，執行時會警告。分數只反映這些公開數字，不代表程式碼品質或安全性，star 也可能是刷的，用之前請自己看過。
 
 ## 每天自動跑
 
@@ -97,4 +97,4 @@ uv run pytest --cov=radar        # 全部離線，不需要 token
 uv run ruff check && uv run ruff format --check
 ```
 
-規格在 [SPEC.md](SPEC.md)，版本紀錄在 [CHANGELOG.md](CHANGELOG.md)。授權：[MIT](LICENSE)。
+參與開發請看 [CONTRIBUTING.md](CONTRIBUTING.md)。規格在 [SPEC.md](SPEC.md)，版本紀錄在 [CHANGELOG.md](CHANGELOG.md)。授權：[MIT](LICENSE)。

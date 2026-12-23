@@ -1,4 +1,7 @@
+from dataclasses import replace
 from pathlib import Path
+
+import pytest
 
 from radar.models import Coverage, ReadmeInfo, RunReport, SkippedQuery
 from radar.report import to_markdown
@@ -60,3 +63,24 @@ def test_full_report(config):
 
 def test_partial_report(config):
     assert to_markdown(sample(config, True)) == (GOLDEN / "partial.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "javascript:alert(1)",
+        "https://evil.example/acme/agent-kit",
+        "https://github.com.evil.example/acme/agent-kit",
+        "https://github.com@evil.example/acme/agent-kit",
+        "http://github.com/acme/agent-kit",
+        "https://github.com/acme/agent-kit) [more](https://evil.example",
+        "https://github.com/acme/agent-kit\n",
+        "",
+    ],
+)
+def test_only_github_addresses_become_links(config, url):
+    report = sample(config, False)
+    report.recommended[0].repo = replace(report.recommended[0].repo, html_url=url)
+    text = to_markdown(report)
+    assert "### 1. acme/agent-kit — " in text
+    assert "evil.example" not in text and "javascript:" not in text

@@ -10,6 +10,9 @@ from typing import Any
 
 import yaml
 
+# above this share of the highest possible score, a recommendation is close to out of reach
+NEAR_PERFECT = 0.9
+
 
 class ConfigError(Exception):
     """The settings cannot be used; the message names every bad field."""
@@ -139,6 +142,19 @@ def _section(cls: type, name: str, raw: Any, errors: list[str], warnings: list[s
     return cls(**values)
 
 
+def _weight_warnings(config: Config) -> list[str]:
+    """Weights are free to choose, but some totals make the thresholds meaningless."""
+    total = sum(vars(config.scoring).values())
+    threshold = config.report.recommend_threshold
+    if total > 100:
+        return [f"scoring: 各項權重加起來是 {total:g}，超過 100 的分數都算 100，前幾名會分不出高下"]
+    if total < threshold:
+        return [f"scoring: 各項權重加起來最高只有 {total:g} 分，到不了推薦門檻 {threshold}，不會有任何推薦"]
+    if total * NEAR_PERFECT < threshold:
+        return [f"scoring: 各項權重加起來最高只有 {total:g} 分，推薦門檻是 {threshold}，幾乎要滿分才會推薦"]
+    return []
+
+
 def parse_config(raw: Any) -> tuple[Config, list[str]]:
     """The settings and the warnings; raises ConfigError listing every problem."""
     if raw is None:
@@ -152,6 +168,7 @@ def parse_config(raw: Any) -> tuple[Config, list[str]]:
     config = Config(**{n: _section(cls, n, raw.get(n), errors, warnings) for n, cls in sections.items()})
     if config.report.watch_threshold > config.report.recommend_threshold:
         errors.append("report.watch_threshold: 不能比 report.recommend_threshold 高")
+    warnings += _weight_warnings(config)
     if errors:
         raise ConfigError("設定檔有問題：\n" + "\n".join(f"  - {e}" for e in errors))
     return config, warnings
