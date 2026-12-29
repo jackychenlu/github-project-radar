@@ -6,6 +6,7 @@
 - 報告只替 `https://github.com/` 的網址產生連結
 - 新增參與開發與安全性回報的說明；移除 `ISSUE.md`，進度改看 GitHub issue
 - 改寫 README：加上真實報告的畫面、流程圖、環境需求與常見問題
+- 新增英文版 README（`README.en.md`），兩個版本互相連結
 
 ## 1.0.0
 
