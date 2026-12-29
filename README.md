@@ -9,6 +9,8 @@
   <img src="https://img.shields.io/badge/%E6%8E%88%E6%AC%8A-MIT-30363d?style=for-the-badge" alt="授權: MIT">
 </p>
 
+<h3><a href="README.en.md">English</a> | 繁體中文</h3>
+
 每天掃一次 GitHub 上<b>新出現和突然活躍</b>的專案，依<b>你自己的技術棧</b>評分，<br>
 去掉看過的，產出一份 Markdown 和 JSON 報告。
 
@@ -17,11 +19,6 @@
 ![真實報告的開頭：每個專案有分數、語言、star、授權、推薦理由和評分明細](docs/report.png)
 
 </div>
-
-> **English:** A daily radar for new and newly active GitHub projects. It searches the official GitHub API, scores each
-> repository against your own tech stack with explainable points, skips what it already showed you, and writes a
-> Markdown and a JSON report. Requests go out one at a time inside a hard budget, and the first rate-limit answer stops
-> the run. Reports are in Traditional Chinese.
 
 ## 功能特色 🎯
 
